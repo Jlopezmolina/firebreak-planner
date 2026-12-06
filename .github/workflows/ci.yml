@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            api/requirements.txt
+            tools/requirements.txt
+
+      - name: Build engine
+        run: make -C engine motor
+
+      - name: Engine tests
+        run: for t in engine/test_*.sh; do bash "$t"; done
+
+      - name: Install Python dependencies
+        run: pip install -r api/requirements.txt -r tools/requirements.txt pytest
+
+      - name: API tests
+        working-directory: api
+        run: python -m pytest -q
+
+      - name: Pipeline tests
+        working-directory: tools
+        run: python -m pytest -q
+
+      - name: World is reproducible from sources
+        run: |
+          python tools/build_world.py
+          git diff --exit-code -- data/world.dat data/especies_map.png

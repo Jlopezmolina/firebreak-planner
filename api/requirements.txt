@@ -1,0 +1,6 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+httpx==0.27.0
+# DEM (altura fina por celda) + pathfinding A*.
+numpy==2.4.6
+Pillow==12.2.0

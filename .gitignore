@@ -1,0 +1,41 @@
+# Local tooling
+.claude/
+CLAUDE.md
+logs/
+testing-lab/
+
+# C++ build outputs
+*.o
+*.out
+*.a
+*.so
+build/
+engine/vendor/
+engine/motor
+engine/motor_debug
+engine/test_*
+!engine/test_*.cpp
+!engine/test_*.sh
+tools/profile-output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Godot
+godotUI/.godot/
+godotUI/export/
+
+# Raw GeoTIFFs and debug overlays
+*.tif
+tools/_debug_alineacion/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,42 @@
+# .gitignore específico de godotUI/ — Godot 4.6
+# ------------------------------------------------------------------
+# Política: versionamos código y configuración del proyecto Godot
+# (.tscn, .gd, .gdshader, .tres, .uid, project.godot y assets PNG/SVG
+# pequeños). Excluimos cachés generadas y datos brutos pesados.
+# ------------------------------------------------------------------
+
+# Caché de importación de Godot.
+# Se regenera al abrir el proyecto. Contiene texturas pre-importadas,
+# uids resueltos, miniaturas, etc. NUNCA se versiona.
+.godot/
+
+# Carpeta de Android export si el proyecto la genera.
+/android/
+
+# Metadatos de importación por asset (.png.import, .exr.import, …).
+# Nota Godot 4: oficialmente Godot recomienda VERSIONARLOS porque
+# guardan parámetros de import (compresión, filtros) por asset.
+# Aquí los excluimos por decisión del usuario: el coste es que un
+# clone re-importará con defaults, pero los .uid (sí versionados)
+# mantienen la identidad estable de cada recurso, así que las
+# referencias en escenas no se rompen. Revisar si en algún momento
+# se quieren ajustes finos de import por asset.
+*.import
+
+# Temporales del editor.
+*.tmp
+*.swp
+*~
+
+# Exportación (binarios .exe/.x86_64/.apk/…).
+export/
+export_presets.cfg
+
+# Datos brutos del DEM (heightmaps de origen, no son código).
+# El motor C++ usa `data/world.dat` generado offline; Godot usa el
+# heightmap PNG que ya está excluido en el .gitignore raíz.
+DEM_*.exr
+DEM_*.tif
+
+# Estado de simulación local (generado por la escena en runtime).
+terrain_state.json

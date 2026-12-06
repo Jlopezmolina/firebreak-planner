@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dokpvgr13gyc"]
+
+[ext_resource type="Script" uid="uid://de1einfgyatvq" path="res://static_body_3d.gd" id="1_d62f7"]
+[ext_resource type="Script" uid="uid://de131mj8fmbw5" path="res://simulacion.gd" id="1_ufp1n"]
+[ext_resource type="Shader" uid="uid://dpor11oxnqt4d" path="res://testing-shader-1.gdshader" id="3_ufp1n"]
+[ext_resource type="Texture2D" uid="uid://dwwfx664ubwh0" path="res://heightmap_16bit.png" id="4_3gxj3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ufp1n"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ufp1n"]
+size = Vector3(1598, 50, 1393)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mnqg7"]
+render_priority = 0
+shader = ExtResource("3_ufp1n")
+shader_parameter/heightmap = ExtResource("4_3gxj3")
+shader_parameter/elev_min = 1597.0
+shader_parameter/elev_max = 1743.0
+shader_parameter/height_scale = 1.0
+shader_parameter/terrain_size_x = 1598.0
+shader_parameter/terrain_size_z = 1393.0
+shader_parameter/color_grass = Color(0.3, 0.4, 0.16, 1)
+shader_parameter/color_dirt = Color(0.42, 0.34, 0.2, 1)
+shader_parameter/color_rock = Color(0.5, 0.48, 0.44, 1)
+shader_parameter/color_path = Color(0.55, 0.42, 0.28, 1)
+shader_parameter/noise_scale = 120.0
+shader_parameter/color_variation = 0.25
+shader_parameter/slope_factor = 6.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_80dni"]
+material = SubResource("ShaderMaterial_mnqg7")
+size = Vector2(1598, 1393)
+subdivide_width = 399
+subdivide_depth = 348
+
+[node name="Node3D" type="Node3D" unique_id=1123395006]
+script = ExtResource("1_ufp1n")
+
+[node name="CamaraLibre" type="CharacterBody3D" parent="." unique_id=1786905571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 150, 0)
+platform_floor_layers = 4278190081
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CamaraLibre" unique_id=259892978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 300, 0)
+shape = SubResource("CapsuleShape3D_ufp1n")
+
+[node name="Camera3D" type="Camera3D" parent="CamaraLibre" unique_id=1886043885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=33253927]
+script = ExtResource("1_d62f7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1335197228]
+shape = SubResource("BoxShape3D_ufp1n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1576199223]
+mesh = SubResource("PlaneMesh_80dni")

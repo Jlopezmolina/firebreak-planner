@@ -1,0 +1,42 @@
+{
+  "warmup": 1,
+  "ticks_medidos_por_punto": 4,
+  "puntos": [
+    {
+      "n": 1,
+      "n_cuadrantes_observado": 1,
+      "ticks_medidos": 4,
+      "tick_medio_ms": 52.23,
+      "tick_p95_ms": 59.71,
+      "tick_min_ms": 47.79,
+      "tick_max_ms": 59.71
+    },
+    {
+      "n": 5,
+      "n_cuadrantes_observado": 5,
+      "ticks_medidos": 4,
+      "tick_medio_ms": 229.55,
+      "tick_p95_ms": 265.54,
+      "tick_min_ms": 215.25,
+      "tick_max_ms": 265.54
+    },
+    {
+      "n": 10,
+      "n_cuadrantes_observado": 10,
+      "ticks_medidos": 4,
+      "tick_medio_ms": 450.92,
+      "tick_p95_ms": 533.23,
+      "tick_min_ms": 417.78,
+      "tick_max_ms": 533.23
+    },
+    {
+      "n": 20,
+      "n_cuadrantes_observado": 20,
+      "ticks_medidos": 4,
+      "tick_medio_ms": 640.65,
+      "tick_p95_ms": 1042.05,
+      "tick_min_ms": 435.47,
+      "tick_max_ms": 1042.05
+    }
+  ]
+}
